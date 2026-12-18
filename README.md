@@ -15,9 +15,9 @@ The `.venv/` folder is in `.gitignore`, so it is never committed.
 
 `requirements.txt` is empty until M0. The agent adds pinned dependencies, and you approve them.
 
-## Using Colab as well
+## Research in Colab
 
-Claude Code builds and administers; Colab runs the stages that need the internet or extra compute (downloading texts, embeddings). GitHub holds everything. See `WORKFLOW.md` for the setup and the rules, and open `colab/pipeline.ipynb` in Colab to run.
+You and Claude Code build the library (`nlm/`) and tools here. You do your research in Colab with `colab/research.ipynb`, which records every query to Google Drive so you can pick up where you left off. See `WORKFLOW.md`.
 
 ## Phases
 

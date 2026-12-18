@@ -56,3 +56,24 @@ from an old copy.
 
 Add: "Lines marked `colab` in `logs/session.log` were written by the Colab notebook run by the
 human. Treat those runs like your own when reporting status."
+
+## 2026-12-18: research journal and the shared library
+
+Status: proposed
+
+### 6. SPEC.md §2 and §4: exploration versus the record
+
+Add to §4: "`nlm/` is the shared Python library, used by `tools/` and from Colab." Add to §2
+principle 3: "Exploratory queries made in Colab are kept in the research journal on Google Drive
+(see WORKFLOW.md). They are not part of the record until they are made into a pipeline run."
+
+Why: interactive research happens in Colab and is journalled on Drive, not committed. The SPEC
+should say which of the two counts as the record.
+
+### 7. `.claude/settings.build.json`: let the build phase edit the library
+
+Add `"Edit(./nlm/**)"`, `"Edit(./colab/**)"` and `"Edit(./pyproject.toml)"` to `allow`, and add
+`nlm pyproject.toml colab` to the allowed `git add` command. In `.claude/settings.json`
+(operate), add `"Edit(./nlm/**)"` to `ask`, as for `tools/`.
+
+Why: without this, Claude Code asks every time it edits the library during the build phase.

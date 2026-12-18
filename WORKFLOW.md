@@ -1,79 +1,88 @@
-# Working with Claude Code and Colab in parallel
+# How the work is split: Claude Code, Colab, GitHub, Drive
 
-## The rule
+| Where | Who | What happens there | Kept in |
+|---|---|---|---|
+| **Claude Code** | You and Claude together | Build the library (`nlm/`), the pipeline tools (`tools/`) and tests | GitHub, through pull requests you merge |
+| **Colab: `colab/research.ipynb`** | You | Research: run queries, explore results, write notes | Your queries and results: **Google Drive** (`MyDrive/natural_language_mining/journal/`). Your notebook: Drive, as your own copy |
+| **Colab: `colab/pipeline.ipynb`** | You, occasionally | Stages that need the internet or long compute: downloading the Bible texts (`ingest.py`), embedding every verse | Outputs: GitHub. Embeddings cache: Drive |
+| **GitHub** | | The code and the official record (SPEC, runs, decisions) | |
 
-**GitHub is the only place where the project lives.** Claude Code and Colab are two
-workplaces that check out the repo, do work, and push it back. Nothing that matters is kept
-only on a laptop, in a Colab runtime or in a chat.
+Colab always loads the library from GitHub, so as soon as you merge something Claude Code built,
+your next session uses it. To try a branch before merging, put its name in the notebook's
+`BRANCH` setting.
 
-| Where | What it is for | What it writes |
-|---|---|---|
-| **Claude Code** (on your Mac, or a cloud session at claude.ai/code) | Building the tools (milestones), tests, running the deterministic stages, review sheets, diffs, status questions | `tools/`, `tests/`, `runs/`, `reports/`, `logs/` |
-| **Colab** (`colab/pipeline.ipynb`) | Stages that need the open internet or a lot of compute: `ingest.py` (downloads texts and data), `search_embed.py` (downloads the model, embeds every verse) | `data/` (ingest only), `runs/`, `reports/`, `logs/` |
-| **You** (GitHub website, Colab file editor or any editor) | The human-owned files | `topics/`, `reviews/`, `SPEC.md`, `AGENT.md` |
-| **Google Drive** | A cache only: embeddings, the downloaded model, pip downloads. Losing it costs time, not research. | `MyDrive/natural_language_mining/` |
+## Picking up where you left off
 
-Why this split: Claude Code cloud sessions only reach an allowed list of hosts, and Hugging
-Face and the Bible text sources are not on it. Colab can reach them. Claude Code is where the
-agent rules in `AGENT.md` and the permissions in `.claude/settings.json` are enforced, so
-the agent work stays there. You don't need to install Claude Code in Colab.
+The research notebook keeps a **journal**: every query you run through `j.run(...)` is written to
+Drive as it happens, with its settings, your reason, the time, the version of the library, and the
+result. When you open the notebook again, cell 3 prints *where was I*: your last session's queries
+and notes.
 
-## A normal cycle
+```python
+hits = j.run(search_keyword, terms=["compassion", "mercy"], translation="WEB",
+             why="first pass on compassion terms")
+j.note("Next: try lemma search for rachamim")
+j.history(contains="mercy")   # find an old query
+j.load("q-20261218-101502-3fa1")   # get its result back without re-running
+j.rerun("q-20261218-101502-3fa1")  # run it again, e.g. after the library changed
+```
 
-1. **Build in Claude Code.** Start a session, say "Read SPEC.md and AGENT.md. Implement
-   milestone M*n*, then stop." Review the work and merge it on GitHub.
-2. **Run in Colab when a stage needs it.** Open `colab/pipeline.ipynb` from GitHub in Colab,
-   set the commands to run, choose *Runtime → Run all*. The last cell commits and pushes
-   the outputs to `main`.
-3. **Review.** Open the review sheet from `runs/`, fill in `reviews/<slug>/decisions.csv`
-   yourself, commit it.
-4. **Back in Claude Code**, the agent starts by reading `git log`, `logs/session.log` and the
-   latest manifest (`AGENT.md`, "Start of every session"), so it picks up whatever Colab
-   and you did.
+On Drive the journal is plain files: `journal.jsonl` (one line per query or note) and
+`results/<query id>.csv` or `.json`. You can open them without Colab, and the CSVs open in
+Google Sheets.
 
-## Why nothing gets lost
+Each line is written the moment the query finishes, so a Colab disconnect loses at most the query
+that was running. A line half-written by a crash is skipped, not fatal.
 
-- **Research outputs** (runs, reports, decisions, logs) are committed to GitHub at the end of
-  every Colab run. If the push fails, the notebook saves a `git bundle` of your commits to
-  Drive, so they can still be recovered (see "If something goes wrong").
-- **Evolving documents** (`SPEC.md`, `AGENT.md`, topic definitions) change only by commits, so
-  every version is in the history. The agent proposes changes in `logs/spec-proposals.md`
-  and you decide.
-- **Memory between sessions** is the record itself: `logs/session.log` (one line per action,
-  from both Claude Code and Colab), each run's `manifest.json`, and the git log. No chat
-  history is needed.
-- **Running both at once is safe** because each writes to different places: Claude Code
-  build work goes through branches and pull requests, Colab run output goes straight to
-  `main` in new `runs/<slug>/<run_id>/` folders. The one shared file, `logs/session.log`,
-  is marked in `.gitattributes` to merge by keeping both sides' lines.
+## Why Google Drive and not a cloud bucket
 
-## One-time Colab setup
+For one person working in Colab, Drive is the better choice:
 
-1. **A GitHub token, so Colab can push.** On GitHub: *Settings → Developer settings →
-   Fine-grained tokens → Generate new token*. Repository access: only
-   `natural_language_mining`. Permissions: *Contents: Read and write*. Copy the token.
-2. **Store it in Colab, not in the notebook.** In Colab, click the key icon (Secrets) in the
-   left bar, add a secret named `GITHUB_TOKEN`, paste the token, and allow notebook access.
-3. **Open the notebook.** *File → Open notebook → GitHub*, enter
-   `andrewcgaitskell/natural_language_mining`, pick `colab/pipeline.ipynb`.
+- Colab mounts it as a folder, with no keys or setup.
+- You can browse it, open results in Sheets, and it is backed up with the rest of your Drive.
+- It costs nothing extra up to your Drive quota. Text journals and results are small.
 
-## Replay and different machines
+A Google Cloud Storage bucket would be worth it later if other people need to read or write the
+journal, if results grow to many gigabytes, or if programs outside Colab need to write to it.
+`Journal` takes any folder, so moving later only means copying the folder and changing one path.
 
-Colab may give you a different machine each time, and Claude Code runs somewhere else again.
-Keyword, lemma and index results are exact on any machine. Embedding scores can differ in the
-last decimal places between machines. The notebook keeps the embedding vectors on Drive, so a
-replay that reuses them is exact, and it records the machine it ran on in
-`logs/machines.log`. A spec change to make this official is proposed in
-`logs/spec-proposals.md`.
+## Claude Code and your research
+
+Claude Code doesn't see your Colab session. To get help with your research, point Claude at the
+journal: paste a query id or a `j.history()` table, or ask it to read the journal through the
+Google Drive connector, if your session has one. When a query proves worth keeping, ask Claude Code to
+turn it into a library function or a pipeline run, so it becomes part of the official record on
+GitHub.
+
+## One-time setup
+
+1. **Research notebook:** in Colab, *File → Open notebook → GitHub*, enter
+   `andrewcgaitskell/natural_language_mining`, open `colab/research.ipynb`, then
+   *File → Save a copy in Drive*. Use that copy from then on. No token needed: the repo is public.
+2. **Pipeline notebook (only when you need to push results to GitHub from Colab):** create a
+   fine-grained GitHub token (*GitHub → Settings → Developer settings → Fine-grained tokens*),
+   access to this repository only, *Contents: Read and write*. In Colab, click the key icon on the
+   left, add a secret named `GITHUB_TOKEN`, and allow notebook access.
+
+## Pipeline notebook details
+
+`colab/pipeline.ipynb` runs the commands you list, logs each to `logs/session.log`, records the
+machine in `logs/machines.log`, then commits and pushes to `main`. Its outputs go in new
+`runs/<slug>/<run_id>/` folders, so it doesn't clash with Claude Code's pull requests, and
+`.gitattributes` merges the log files by keeping both sides' lines.
+
+Replay across machines: keyword, lemma and index results are exact anywhere. Embedding scores can
+differ in the last decimal places between machines, so the vectors are kept on Drive and reused. A
+spec change for this is proposed in `logs/spec-proposals.md`.
 
 ## If something goes wrong
 
-- **Push failed at the end of a Colab run:** the notebook writes
-  `MyDrive/natural_language_mining/unpushed-<time>.bundle`. To recover in a fresh Colab
-  session after running the setup cells:
-  `git pull /content/drive/MyDrive/natural_language_mining/unpushed-<time>.bundle main`,
-  then run the save cell again.
-- **Colab disconnected mid-run:** nothing was committed from that run. Run the notebook again.
-  The embedding cache on Drive means work already done is not repeated.
-- **Merge conflict on push:** the notebook stops and shows the files. Usually one of your own
-  files was edited in two places. Fix it in the Colab terminal or ask Claude Code.
+- **The pipeline notebook couldn't push:** it saves your commits to
+  `MyDrive/natural_language_mining/unpushed-<time>.bundle`. In a new session, after the setup
+  cells, run
+  `git pull /content/drive/MyDrive/natural_language_mining/unpushed-<time>.bundle main` in the
+  terminal, then run the save cell again.
+- **Merge conflict when pushing:** the notebook stops and lists the files. Fix them in the Colab
+  terminal, or ask Claude Code.
+- **"Drive is not mounted" from the journal:** run cell 2 first. Without Drive, the journal is
+  written to the runtime's disk and lost when it ends.
