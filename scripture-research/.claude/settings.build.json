@@ -1,0 +1,62 @@
+{
+  "_comment": "BUILD PHASE ONLY. Copy over settings.json while implementing milestones, then copy the operate version back. Differences: tools/ and tests/ editable, network fetches and package installs ask first.",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read(./**)",
+      "Edit(./runs/**)",
+      "Edit(./reports/**)",
+      "Edit(./logs/**)",
+      "Edit(./cache/**)",
+      "Edit(./tools/**)",
+      "Edit(./tests/**)",
+      "Edit(./requirements.txt)",
+      "Bash(.venv/bin/python tools/*)",
+      "Bash(.venv/bin/python -m pytest*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add tools tests runs reports logs requirements.txt*)",
+      "Bash(git commit -m*)",
+      "Bash(ls*)",
+      "Bash(wc*)",
+      "Bash(head*)",
+      "Bash(tail*)"
+    ],
+    "ask": [
+      "Bash(.venv/bin/pip install*)",
+      "Bash(curl*)",
+      "Bash(git clone*)",
+      "WebFetch",
+      "Edit(./topics/**)"
+    ],
+    "deny": [
+      "Edit(./data/**)",
+      "Edit(./reviews/**)",
+      "Edit(./SPEC.md)",
+      "Edit(./AGENT.md)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./.claude/**)",
+      "Edit(./.gitignore)",
+      "Read(./.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(python*)",
+      "Bash(python3*)",
+      "Bash(.venv/bin/python -c*)",
+      "Bash(ssh*)",
+      "Bash(scp*)",
+      "Bash(sudo*)",
+      "Bash(rm*)",
+      "Bash(mv*)",
+      "Bash(chmod*)",
+      "Bash(chown*)",
+      "Bash(git push*)",
+      "Bash(git reset*)",
+      "Bash(git clean*)",
+      "Bash(git checkout*)",
+      "Bash(git rebase*)",
+      "Bash(git config*)"
+    ]
+  }
+}

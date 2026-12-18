@@ -1,0 +1,62 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read(./**)",
+      "Edit(./runs/**)",
+      "Edit(./reports/**)",
+      "Edit(./logs/**)",
+      "Edit(./cache/**)",
+      "Bash(.venv/bin/python tools/*)",
+      "Bash(.venv/bin/python -m pytest*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add runs reports logs*)",
+      "Bash(git commit -m*)",
+      "Bash(ls*)",
+      "Bash(wc*)",
+      "Bash(head*)",
+      "Bash(tail*)"
+    ],
+    "ask": [
+      "Edit(./tools/**)",
+      "Edit(./tests/**)",
+      "Edit(./requirements.txt)",
+      "Edit(./topics/**)"
+    ],
+    "deny": [
+      "Edit(./data/**)",
+      "Edit(./reviews/**)",
+      "Edit(./SPEC.md)",
+      "Edit(./AGENT.md)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./.claude/**)",
+      "Edit(./.gitignore)",
+      "Read(./.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(python*)",
+      "Bash(python3*)",
+      "Bash(.venv/bin/python -c*)",
+      "Bash(pip*)",
+      "Bash(curl*)",
+      "Bash(wget*)",
+      "Bash(ssh*)",
+      "Bash(scp*)",
+      "Bash(sudo*)",
+      "Bash(rm*)",
+      "Bash(mv*)",
+      "Bash(chmod*)",
+      "Bash(chown*)",
+      "Bash(git push*)",
+      "Bash(git reset*)",
+      "Bash(git clean*)",
+      "Bash(git checkout*)",
+      "Bash(git rebase*)",
+      "Bash(git config*)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}
