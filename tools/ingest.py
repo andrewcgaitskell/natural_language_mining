@@ -64,15 +64,22 @@ def download(url: str, cache: Path) -> tuple[bytes, Path]:
     return data, target
 
 
+def _chmod(p: Path, mode: int) -> None:
+    try:
+        p.chmod(mode)
+    except OSError:
+        pass  # some folders (e.g. Google Drive in Colab) don't support permissions
+
+
 def _writable(path: Path) -> None:
     for p in [path, *path.rglob("*")] if path.is_dir() else [path]:
         if p.exists():
-            p.chmod(p.stat().st_mode | stat.S_IWUSR)
+            _chmod(p, p.stat().st_mode | stat.S_IWUSR)
 
 
 def _read_only(paths: list[Path]) -> None:
     for p in paths:
-        p.chmod(p.stat().st_mode & ~(stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH))
+        _chmod(p, p.stat().st_mode & ~(stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH))
 
 
 def _write(path: Path, text: str, written: list[Path]) -> None:
