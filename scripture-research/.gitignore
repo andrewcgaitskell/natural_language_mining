@@ -1,0 +1,6 @@
+.venv/
+cache/*
+!cache/.gitkeep
+__pycache__/
+.DS_Store
+.env
