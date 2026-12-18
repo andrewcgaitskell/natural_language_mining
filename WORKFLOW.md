@@ -72,8 +72,7 @@ machine in `logs/machines.log`, then commits and pushes to `main`. Its outputs g
 `.gitattributes` merges the log files by keeping both sides' lines.
 
 Replay across machines: keyword, lemma and index results are exact anywhere. Embedding scores can
-differ in the last decimal places between machines, so the vectors are kept on Drive and reused. A
-spec change for this is proposed in `logs/spec-proposals.md`.
+differ in the last decimal places between machines, so the vectors are kept on Drive and reused. SPEC.md §9 sets out the replay checks; the tolerances are set at milestone M6 (#22).
 
 ## If something goes wrong
 

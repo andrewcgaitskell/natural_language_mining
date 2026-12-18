@@ -10,7 +10,7 @@ Find and review every verse of the Bible relevant to a topic (first topic: *comp
 
 1. **Search is deterministic.** Candidate finding uses scripts, not LLM judgement. Same inputs and settings give the same candidate list.
 2. **Judgement is human.** Only a person decides include, exclude or unsure, and writes the reason.
-3. **The record is the memory.** Every run, setting and decision is stored in files and committed. Later work starts from the record, not from scratch.
+3. **The record is the memory.** Every run, setting and decision is stored in files and committed. Later work starts from the record, not from scratch. Exploratory queries made in Colab are kept in the research journal on Google Drive (see `WORKFLOW.md`). They are not part of the record until they are made into a pipeline run.
 4. **Everything is checkable.** Every verse ID and quoted string can be verified against the source text by script.
 5. **Keep it simple.** Plain files, CSV, Markdown, Python, NumPy. No server, no database beyond SQLite if needed.
 
@@ -33,9 +33,13 @@ topics/<slug>/definition.md   human-written definition of the topic
 reviews/<slug>/decisions.csv  human decisions (human-only file)
 runs/<slug>/<run_id>/         agent-produced: candidates, logs, manifest
 reports/<slug>/               merged views built by script
-logs/                         agent session log, spec proposals
+logs/                         agent session log, machine log, spec proposals
 cache/                        embeddings and other derived files (gitignored)
 tools/                        the scripts
+nlm/                          the shared Python library, used by tools/ and from Colab
+colab/                        Colab notebooks: research workbench and pipeline runner
+pyproject.toml                makes nlm installable (pip install -e .)
+WORKFLOW.md                   how Claude Code, Colab, GitHub and Drive are used, and how changes are made
 tests/                        tests and the gold set
 ```
 
@@ -55,7 +59,7 @@ tests/                        tests and the gold set
 - `decision` is one of `include`, `exclude`, `unsure`.
 - `reason` is required and non-empty.
 
-**manifest.json** (per run): run id, timestamp, topic, hash of `definition.md`, git commit, tool versions, Python and package versions, embedding model name and checksum, all settings, checksums of every input file.
+**manifest.json** (per run): run id, timestamp, topic, hash of `definition.md`, git commit, tool versions, Python and package versions, embedding model name and checksum, the checksum of the stored embedding vectors used, the machine that ran it (platform, CPU model, number of CPUs, Python version), all settings, checksums of every input file.
 
 ## 6. Pipeline
 
@@ -81,7 +85,7 @@ Each stage is a script in `tools/`. Each reads files, writes files, and exits no
 - Library: `sentence-transformers`, running locally on CPU. No API calls.
 - Model: configurable. Start with `all-mpnet-base-v2` or `all-MiniLM-L6-v2` for speed and compare with `BAAI/bge-base-en-v1.5`. Follow the model card for any query prefix. Record the exact model name and a checksum in the manifest.
 - Unit: a window of the verse plus one verse each side, within the same chapter. The row is keyed by the centre verse.
-- Embed the whole of the chosen translation once. Store vectors as float32 `.npy` in `cache/` with a metadata file.
+- Embed the whole of the chosen translation once. Store vectors as float32 `.npy` in `cache/` with a metadata file. `cache/` is not committed. Colab keeps a copy in Google Drive (`MyDrive/natural_language_mining/cache/`). The manifest records the vectors' checksum, so a replay can tell whether it is using the same vectors.
 - Search: exact brute-force cosine similarity in NumPy. No approximate index.
 - Ties: sort by score descending, then verse ID, so output order is stable.
 - Queries: seeds listed in `topics/<slug>/seeds.md` (phrases and verse IDs). Each seed is searched separately. Output the top N per seed, with N and the score floor in the settings.
@@ -97,7 +101,7 @@ Each stage is a script in `tools/`. Each reads files, writes files, and exits no
 
 - Pin dependencies in `requirements.txt` with exact versions.
 - Fix the embedding model, window size, translation, word lists and thresholds in a settings file per run. Never rely on defaults.
-- `replay.py` must reproduce the keyword, lemma and index layers exactly, and the embedding layer to within a stated tolerance, on the same machine.
+- `replay.py` must reproduce the keyword, lemma and index layers exactly, on any machine. For the embedding layer it reports two checks: (a) searching with the stored vectors must give exactly the same results; (b) recomputing the vectors must match the stored ones, and the top-N lists must agree except for verses near the cut-off, within tolerances set at M6 from measured differences between machines and recorded here. It reports which machine made the stored vectors and which machine ran the replay.
 - Any change to `definition.md` starts a new run lineage. Do not edit past runs.
 
 ## 10. Licences and attribution
