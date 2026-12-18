@@ -10,3 +10,8 @@ requires-python = ">=3.10"
 
 [tool.setuptools]
 packages = ["nlm"]
+
+# Dependencies are pinned in requirements.txt (SPEC.md section 9), not here.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

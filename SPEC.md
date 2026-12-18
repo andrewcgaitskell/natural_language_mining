@@ -114,8 +114,8 @@ Each stage is a script in `tools/`. Each reads files, writes files, and exits no
 
 Work in this order. Each ends with passing tests and a commit.
 
-1. **M0 Skeleton.** `requirements.txt`, venv setup notes, test runner, `data/books.csv`.
-2. **M1 Ingest WEB.** `ingest.py` for the WEB into the chapter-file format, with checksums and `SOURCES.md`. Tests: verse counts per book, spot checks.
+1. **M0 Skeleton.** `requirements.txt`, venv setup notes, test runner.
+2. **M1 Ingest WEB.** `ingest.py` for the WEB into the chapter-file format, with checksums and `SOURCES.md`, and `data/books.csv` built from the ingested text. Tests: verse counts per book, spot checks.
 3. **M2 Verify.** `verify.py` and tests, including rejecting fabricated IDs and quotes.
 4. **M3 Keyword search** and `candidates.csv`.
 5. **M4 Indexes.** Ingest Nave and OpenBible cross-references.

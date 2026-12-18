@@ -1,0 +1,1 @@
+2026-12-18T12:59:35Z | claude-code | M0 (#16): pin requirements.txt, pytest config in pyproject.toml, README setup and test notes; books.csv moved to M1 | requirements.txt, pyproject.toml, README.md | ok, 9 tests pass
