@@ -9,12 +9,21 @@ git clone https://github.com/andrewcgaitskell/natural_language_mining.git
 cd natural_language_mining
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -e .
 ```
 
-The last line installs the project's own library (`nlm/`) so tools and tests can import it; code changes take effect without reinstalling. The `.venv/` folder is in `.gitignore`, so it is never committed.
+`requirements.txt` holds the exact versions of every package (SPEC.md section 9). The last line installs the project's own library (`nlm/`) so tools and tests can import it; code changes take effect without reinstalling. The `.venv/` folder is in `.gitignore`, so it is never committed.
 
-`requirements.txt` is empty until M0. The agent adds pinned dependencies, and you approve them.
+A new dependency is added by Claude Code in a pull request, and you approve it there. To update the pins: install in a fresh venv and copy `pip freeze` into `requirements.txt` (leave out the `nlm` line).
+
+## Running the tests
+
+```bash
+.venv/bin/python -m pytest
+```
+
+All tests are in `tests/`. Every milestone ends with them passing.
 
 ## Research in Colab
 

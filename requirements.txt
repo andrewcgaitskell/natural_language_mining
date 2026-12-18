@@ -1,0 +1,11 @@
+# Pinned exact versions (SPEC.md section 9). Top-level: pandas, pytest; the rest are their dependencies.
+# Update by installing in a clean venv and copying 'pip freeze' (without the nlm line).
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+tzdata==2026.6
