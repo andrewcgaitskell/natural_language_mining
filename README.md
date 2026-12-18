@@ -5,11 +5,13 @@ Read `SPEC.md` for what this is and `AGENT.md` for the agent's rules.
 ## One-time setup (Mac, Apple silicon)
 
 ```bash
-cd scripture-research
+git clone https://github.com/andrewcgaitskell/natural_language_mining.git
+cd natural_language_mining
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
-git init -b main && git add . && git commit -m "Initial spec"
 ```
+
+The `.venv/` folder is in `.gitignore`, so it is never committed.
 
 `requirements.txt` is empty until M0. The agent adds pinned dependencies, and you approve them.
 
