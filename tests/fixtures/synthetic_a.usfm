@@ -1,0 +1,21 @@
+\id GEN Synthetic test text, not scripture
+\h Alpha Book
+\toc1 The First Synthetic Book
+\toc2 Alpha
+\mt1 The First Synthetic Book
+\c 1
+\s1 A heading that is not verse text
+\p
+\v 1 One \w word|strong="H0001"\w* here.\f + \fr 1:1 \ft A footnote to remove.\f*
+\v 2 Two (\add added\add*) words, \wj spoken words\wj* and \nd Name\nd*.\x - \xo 1:2 \xt Elsewhere 1:1\x*
+\q1
+\v 3 Line one
+\q2 line two \qs Selah\qs*
+\c 2
+\d A superscription removed
+\q1
+\v 1 Chapter two verse one.
+\v 2-3 A bridged pair.
+\s1 Mid-chapter heading
+\p
+\v 4
