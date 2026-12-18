@@ -15,6 +15,10 @@ The `.venv/` folder is in `.gitignore`, so it is never committed.
 
 `requirements.txt` is empty until M0. The agent adds pinned dependencies, and you approve them.
 
+## Using Colab as well
+
+Claude Code builds and administers; Colab runs the stages that need the internet or extra compute (downloading texts, embeddings). GitHub holds everything. See `WORKFLOW.md` for the setup and the rules, and open `colab/pipeline.ipynb` in Colab to run.
+
 ## Phases
 
 - **Build phase:** `cp .claude/settings.build.json .claude/settings.json`, then start `claude` and say:
