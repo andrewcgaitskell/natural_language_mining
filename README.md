@@ -15,6 +15,10 @@ The `.venv/` folder is in `.gitignore`, so it is never committed.
 
 `requirements.txt` is empty until M0. The agent adds pinned dependencies, and you approve them.
 
+## Research in Colab
+
+You and Claude Code build the library (`nlm/`) and tools here. You do your research in Colab with `colab/research.ipynb`, which records every query to Google Drive so you can pick up where you left off. See `WORKFLOW.md`.
+
 ## Phases
 
 - **Build phase:** `cp .claude/settings.build.json .claude/settings.json`, then start `claude` and say:
