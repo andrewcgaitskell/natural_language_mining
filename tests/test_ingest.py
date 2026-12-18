@@ -69,3 +69,13 @@ def test_cli_with_local_zip(tmp_path, capsys):
     assert ingest.main(["--translation", "WEB", "--source-zip", str(z),
                         "--data-dir", str(tmp_path / "data")]) == 0
     assert "2 books, 3 chapters, 8 verses" in capsys.readouterr().out
+
+
+def test_folders_without_permissions_still_work(tmp_path, monkeypatch):
+    # Google Drive in Colab can refuse chmod; ingest must carry on
+    def refuse(self, mode):
+        raise PermissionError("chmod not supported")
+    monkeypatch.setattr(Path, "chmod", refuse)
+    s = run(tmp_path)
+    assert s["verses"] == 8
+    run(tmp_path, replace=True)
