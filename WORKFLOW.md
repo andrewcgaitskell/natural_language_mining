@@ -54,6 +54,28 @@ Google Drive connector, if your session has one. When a query proves worth keepi
 turn it into a library function or a pipeline run, so it becomes part of the official record on
 GitHub.
 
+## How changes are made: Issue → pull request → main
+
+1. **Issue first.** Anything that needs a decision gets a GitHub Issue: a change to SPEC.md,
+   AGENT.md or `.claude/` settings (label `spec-proposal`), a milestone (label `milestone`), or
+   a bug. The Issue holds the why and the discussion. You decide in a comment.
+2. **Pull request.** The work is done on a branch and opened as a pull request whose description
+   says `Closes #<issue>`. The pull request holds the exact change.
+3. **Merge to main.** Merging closes the Issue automatically, linking question, decision and
+   change.
+
+Small fixes (a typo, a broken link) can go straight to a pull request.
+
+The files stay the record. Issues live on GitHub, not in the repo, so every accepted decision must
+end up in a file (SPEC.md, AGENT.md, code) through the pull request that closes its Issue.
+
+The agent in the operate phase has no network access, so it can't open Issues. It writes proposals
+in `logs/spec-proposals.md` as `AGENT.md` says, and you (or Claude Code in a build session) turn
+each one into an Issue and replace the entry with a link.
+
+Useful views on GitHub: open proposals (`label:spec-proposal is:open`) and milestones
+(`label:milestone`).
+
 ## One-time setup
 
 1. **Research notebook:** in Colab, *File → Open notebook → GitHub*, enter
