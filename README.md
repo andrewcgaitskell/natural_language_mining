@@ -9,15 +9,20 @@ git clone https://github.com/andrewcgaitskell/natural_language_mining.git
 cd natural_language_mining
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
+.venv/bin/pip install -e .
 ```
 
-The `.venv/` folder is in `.gitignore`, so it is never committed.
+The last line installs the project's own library (`nlm/`) so tools and tests can import it; code changes take effect without reinstalling. The `.venv/` folder is in `.gitignore`, so it is never committed.
 
 `requirements.txt` is empty until M0. The agent adds pinned dependencies, and you approve them.
 
 ## Research in Colab
 
 You and Claude Code build the library (`nlm/`) and tools here. You do your research in Colab with `colab/research.ipynb`, which records every query to Google Drive so you can pick up where you left off. See `WORKFLOW.md`.
+
+## Making changes
+
+Issue → pull request → main. See "How changes are made" in `WORKFLOW.md`.
 
 ## Phases
 
