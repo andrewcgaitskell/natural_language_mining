@@ -12,6 +12,7 @@
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)",
+      "Bash(git pull --ff-only*)",
       "Bash(git add runs reports logs*)",
       "Bash(git commit -m*)",
       "Bash(ls*)",
@@ -21,6 +22,7 @@
     ],
     "ask": [
       "Edit(./tools/**)",
+      "Edit(./nlm/**)",
       "Edit(./tests/**)",
       "Edit(./requirements.txt)",
       "Edit(./topics/**)"

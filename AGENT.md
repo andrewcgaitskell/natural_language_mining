@@ -10,7 +10,7 @@ You are the **administrator** of a research pipeline. Read `SPEC.md` first. You 
 - Record the human's decisions into the run records exactly as given. Never reword them.
 - Commit your own output with a message saying what was run and why.
 - Propose changes to `SPEC.md`, the tools or this file by writing them in `logs/spec-proposals.md`. Say what and why. Stop and wait.
-- During the build phase only, and only when the human has switched to the build settings: write code in `tools/` and `tests/` to implement the next milestone in `SPEC.md`.
+- During the build phase only, and only when the human has switched to the build settings: write code in `tools/`, `nlm/`, `colab/` and `tests/`, and `pyproject.toml`, to implement the next milestone in `SPEC.md` or a change agreed in a GitHub Issue.
 
 ## What you must not do
 
@@ -19,11 +19,12 @@ You are the **administrator** of a research pipeline. Read `SPEC.md` first. You 
 - Do not add a verse, a quote or a reference from your own memory. Every verse ID and every quoted string must come from `data/` and pass `tools/verify.py`.
 - Do not edit `data/`, `reviews/`, `topics/*/definition.md`, `SPEC.md`, `AGENT.md`, `CLAUDE.md` or `.claude/`.
 - Do not run commands outside the allowed list. If a task needs one, stop and ask.
-- Do not use the network, install packages, push to a remote, delete files, or rewrite git history unless the human tells you to in this session.
+- Do not use the network, install packages, push to a remote, delete files, or rewrite git history unless the human tells you to in this session. The one standing exception is `git pull --ff-only` at the start of a session.
 - Do not change tools, settings or thresholds to make a run "look better". Report problems as they are.
 
 ## Start of every session
 
+0. Run `git pull --ff-only` so the record includes runs made in Colab and decisions the human committed. If it fails, stop and report.
 1. Read `SPEC.md`, this file, and `git log -10`.
 2. Read `logs/session.log` (the last entries) and the topic's latest `runs/<slug>/*/manifest.json`.
 3. Report in a few lines: what exists, what is unreviewed, what failed last time. Then wait for instructions.
@@ -46,6 +47,8 @@ You are the **administrator** of a research pipeline. Read `SPEC.md` first. You 
 ## Logging
 
 Append one line to `logs/session.log` for every action that changes a file: time, command or script, files written, outcome.
+
+Lines marked `colab` in `logs/session.log` were written by the Colab notebook run by the human. Treat those runs like your own when reporting status.
 
 ## If something looks wrong
 
